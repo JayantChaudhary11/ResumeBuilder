@@ -1,0 +1,300 @@
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #333;
+    transition: 0.3s;
+}
+
+
+/* HEADER */
+
+header {
+    background: #173b68;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+header p {
+    margin-bottom: 12px;
+}
+
+
+/* MAIN CONTAINER */
+
+.container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    align-items: flex-start;
+}
+
+
+/* FORM AND RESUME SECTIONS */
+
+.form-section,
+.resume-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    width: 50%;
+}
+
+h2 {
+    color: #173b68;
+    margin-bottom: 20px;
+}
+
+
+/* INPUT FIELDS */
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 11px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+
+/* BUTTONS */
+
+button {
+    background: #173b68;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #245b99;
+}
+
+
+/* RESUME PREVIEW */
+
+#resume {
+    background: white;
+    color: #333;
+    border: 1px solid #ddd;
+    padding: 25px;
+    min-height: 500px;
+    margin-top: 15px;
+}
+
+
+/* RESUME HEADER */
+
+.resume-header {
+    text-align: center;
+    border-bottom: 3px solid #173b68;
+    padding-bottom: 20px;
+}
+
+.resume-header h1 {
+    color: #173b68;
+    margin: 10px 0;
+}
+
+
+/* PROFILE PHOTO */
+
+#previewPhoto {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto;
+}
+
+
+/* RESUME CONTENT */
+
+.resume-content {
+    margin-top: 20px;
+}
+
+.resume-content h3 {
+    color: #173b68;
+    border-bottom: 1px solid #ccc;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+}
+
+.resume-content p {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+
+/* DARK MODE */
+
+body.dark-mode {
+    background: #121212;
+    color: #f1f1f1;
+}
+
+body.dark-mode header {
+    background: #080f1c;
+}
+
+body.dark-mode .form-section,
+body.dark-mode .resume-section {
+    background: #1e1e1e;
+    color: white;
+}
+
+body.dark-mode h2 {
+    color: #70aaff;
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+    background: #2b2b2b;
+    color: white;
+    border: 1px solid #555;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #bbb;
+}
+
+body.dark-mode #resume {
+    background: #252525;
+    color: white;
+    border-color: #555;
+}
+
+body.dark-mode .resume-header {
+    border-color: #70aaff;
+}
+
+body.dark-mode .resume-header h1,
+body.dark-mode .resume-content h3 {
+    color: #70aaff;
+}
+
+body.dark-mode .resume-content h3 {
+    border-color: #555;
+}
+
+body.dark-mode footer {
+    color: #aaa;
+}
+
+body.dark-mode button {
+    background: #245b99;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .form-section,
+    .resume-section {
+        width: 100%;
+    }
+
+}
+
+
+/* PRINT / SAVE AS PDF */
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #resume,
+    #resume * {
+        visibility: visible;
+    }
+
+    #resume {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        min-height: auto;
+        border: none;
+        margin: 0;
+        padding: 0;
+        background: white !important;
+        color: black !important;
+    }
+
+    .resume-header h1,
+    .resume-content h3 {
+        color: #173b68 !important;
+    }
+
+    .resume-header {
+        border-color: #173b68 !important;
+    }
+
+    .resume-content h3 {
+        border-color: #ccc !important;
+    }
+
+    header,
+    footer,
+    .form-section,
+    .resume-section h2,
+    #downloadBtn {
+        display: none !important;
+    }
+
+    @page {
+        margin: 15mm;
+    }
+
+}
